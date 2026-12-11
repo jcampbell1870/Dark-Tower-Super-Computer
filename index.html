@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090c11" />
+    <meta name="description" content="Dark Tower is a browser-based control plane concept for a high-performance computing cluster." />
+    <title>Dark Tower | HPC Control Plane</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Dark Tower home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span class="brand-name">DARK TOWER<small>COMPUTE FABRIC</small></span>
+        </a>
+        <div class="cluster-switch">
+          <span class="cluster-avatar">DT</span>
+          <span class="cluster-label">dark-tower-01<small><i class="status-dot"></i> Cluster online</small></span>
+          <span class="chevron">⌄</span>
+        </div>
+        <div class="nav-caption">PLATFORM</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-item" data-view="compute"><span class="nav-icon">▦</span>Compute nodes<span class="nav-count">48</span></button>
+          <button class="nav-item" data-view="workloads"><span class="nav-icon">▤</span>Workloads<span class="nav-count" id="nav-job-count">12</span></button>
+          <button class="nav-item" data-view="storage"><span class="nav-icon">▱</span>Storage</button>
+          <button class="nav-item" data-view="terminal"><span class="nav-icon">›_</span>Command line</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-divider"></div>
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>System settings</button>
+          <div class="user-card"><div class="user-avatar">JD</div><div>Jordan Davis<small>Cluster administrator</small></div><span class="more">···</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Cluster</span><span class="crumb-sep">/</span><strong id="current-crumb">Overview</strong></div>
+          <div class="topbar-actions"><span class="demo-label"><i></i> SIMULATED ENVIRONMENT</span><button class="icon-button notification-button" aria-label="Notifications">♧<b></b></button><span class="topbar-divider"></span><span class="clock" id="clock">--:--:-- UTC</span></div>
+        </header>
+
+        <section class="view active" id="view-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span id="date-label">CLUSTER STATUS</span> <span class="live-pill"><i></i> LIVE</span></div><h1>Cluster overview</h1><p class="page-subtitle">A clear view of your compute fabric and active workloads.</p></div>
+            <button class="button button-primary" id="new-job-button"><span>＋</span> Submit a job</button>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Compute nodes</span><span class="stat-icon">▦</span></div><div class="stat-value">48<span class="stat-unit">nodes</span></div><div class="stat-foot"><span class="positive">● 46 healthy</span><span>2 draining</span></div><div class="mini-bars bars-nodes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="stat-card"><div class="stat-top"><span>CPU utilization</span><span class="stat-icon">⌁</span></div><div class="stat-value">72<span class="stat-unit">%</span></div><div class="stat-foot"><span class="positive">↑ 4.8%</span><span>vs. last hour</span></div><div class="mini-bars bars-cpu"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Memory in use</span><span class="stat-icon">▥</span></div><div class="stat-value">1.8<span class="stat-unit">/ 2.4 PB</span></div><div class="stat-foot"><span class="neutral">75% allocated</span><span>256 GB / node</span></div><div class="progress-track"><span style="width:75%"></span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Active workloads</span><span class="stat-icon">▤</span></div><div class="stat-value" id="active-job-stat">12<span class="stat-unit">jobs</span></div><div class="stat-foot"><span class="positive">● 8 running</span><span>4 queued</span></div><div class="queue-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel utilization-panel">
+              <div class="panel-heading"><div><h2>Resource utilization</h2><p>Cluster-wide capacity across the last 24 hours</p></div><div class="chart-controls"><span class="legend"><i class="legend-cpu"></i>CPU</span><span class="legend"><i class="legend-memory"></i>Memory</span><button class="select-button">Last 24 hours <span>⌄</span></button></div></div>
+              <div class="chart-summary"><div><span>CPU average</span><strong>68.4%</strong></div><div><span>Memory average</span><strong>61.2%</strong></div><div class="chart-up">↗ 8.2% <small>from yesterday</small></div></div>
+              <div class="chart-wrap"><div class="chart-y-labels"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><svg class="util-chart" viewBox="0 0 760 194" preserveAspectRatio="none" role="img" aria-label="CPU and memory utilization trend"><defs><linearGradient id="cpuFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#bca0ff" stop-opacity=".2"/><stop offset="100%" stop-color="#bca0ff" stop-opacity="0"/></linearGradient></defs><path class="gridline" d="M0 10H760M0 53H760M0 96H760M0 139H760M0 182H760"/><path class="memory-line" d="M0 92 C30 86 43 112 72 102 S117 73 145 91 S188 116 218 96 S263 77 291 87 S334 108 364 94 S407 69 436 84 S482 112 510 91 S553 78 582 90 S624 107 655 86 S704 71 730 81 S746 84 760 77"/><path class="cpu-area" d="M0 63 C30 57 43 76 72 66 S117 38 145 57 S188 82 218 62 S263 43 291 53 S334 76 364 59 S407 32 436 48 S482 78 510 56 S553 40 582 53 S624 72 655 50 S704 34 730 45 S746 47 760 39 L760 182 L0 182Z"/><path class="cpu-line" d="M0 63 C30 57 43 76 72 66 S117 38 145 57 S188 82 218 62 S263 43 291 53 S334 76 364 59 S407 32 436 48 S482 78 510 56 S553 40 582 53 S624 72 655 50 S704 34 730 45 S746 47 760 39"/><circle cx="436" cy="48" r="4" class="chart-point"/></svg><div class="chart-x-labels"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>NOW</span></div></div>
+            </article>
+            <article class="panel cluster-health">
+              <div class="panel-heading"><div><h2>Cluster health</h2><p>Node availability by partition</p></div><button class="text-button" data-navigate="compute">View nodes <span>↗</span></button></div>
+              <div class="health-total"><div class="health-ring"><div><strong>96<span>%</span></strong><small>HEALTHY</small></div></div><div class="health-legend"><div><i class="health-green"></i><span>Healthy</span><strong>46</strong></div><div><i class="health-amber"></i><span>Draining</span><strong>2</strong></div><div><i class="health-gray"></i><span>Offline</span><strong>0</strong></div></div></div>
+              <div class="partition-list"><div><span>GPU partition</span><span class="partition-status"><i></i> 16 / 16 online</span></div><div><span>CPU partition</span><span class="partition-status"><i></i> 30 / 32 online</span></div></div>
+            </article>
+          </div>
+
+          <article class="panel jobs-panel">
+            <div class="panel-heading jobs-heading"><div><h2>Recent workloads</h2><p>Latest activity across the job queue</p></div><button class="text-button" data-navigate="workloads">View all workloads <span>→</span></button></div>
+            <div class="table-wrap"><table><thead><tr><th>JOB ID</th><th>WORKLOAD</th><th>OWNER</th><th>PARTITION</th><th>STATUS</th><th>ELAPSED</th><th></th></tr></thead><tbody id="recent-jobs"></tbody></table></div>
+          </article>
+          <footer class="page-footer"><span>Dark Tower Control Plane <span class="footer-version">v0.1.0 · Demo</span></span><span>All metrics shown are simulated</span></footer>
+        </section>
+
+        <section class="view" id="view-compute">
+          <div class="page-heading"><div><div class="eyebrow">INFRASTRUCTURE / NODES</div><h1>Compute nodes</h1><p class="page-subtitle">Node inventory and health across your cluster partitions.</p></div><button class="button button-secondary" id="refresh-nodes">↻ Refresh status</button></div>
+          <div class="filter-row"><div class="search-box"><span>⌕</span><input id="node-search" type="search" placeholder="Search nodes..." aria-label="Search nodes" /></div><div class="filter-spacer"></div><span class="filter-caption">PARTITION</span><select id="partition-filter"><option value="all">All partitions</option><option value="gpu">GPU</option><option value="cpu">CPU</option></select><span class="result-count" id="node-result-count">48 nodes</span></div>
+          <article class="panel nodes-panel"><div class="table-wrap"><table><thead><tr><th>NODE</th><th>PARTITION</th><th>PROCESSOR</th><th>MEMORY</th><th>GPU</th><th>UTILIZATION</th><th>STATUS</th></tr></thead><tbody id="nodes-table"></tbody></table></div></article>
+          <footer class="page-footer"><span>Dark Tower Control Plane <span class="footer-version">v0.1.0 · Demo</span></span><span>Node inventory is simulated</span></footer>
+        </section>
+
+        <section class="view" id="view-workloads">
+          <div class="page-heading"><div><div class="eyebrow">SCHEDULER / JOB QUEUE</div><h1>Workloads</h1><p class="page-subtitle">Inspect queued and running jobs across the cluster.</p></div><button class="button button-primary" id="workloads-new-job"><span>＋</span> Submit a job</button></div>
+          <div class="filter-row"><div class="search-box"><span>⌕</span><input id="job-search" type="search" placeholder="Search workloads..." aria-label="Search workloads" /></div><div class="filter-spacer"></div><span class="filter-caption">STATUS</span><select id="job-status-filter"><option value="all">All statuses</option><option value="Running">Running</option><option value="Queued">Queued</option><option value="Completed">Completed</option><option value="Failed">Failed</option></select><span class="result-count" id="job-result-count"></span></div>
+          <article class="panel jobs-panel all-jobs-panel"><div class="table-wrap"><table><thead><tr><th>JOB ID</th><th>WORKLOAD</th><th>OWNER</th><th>PARTITION</th><th>STATUS</th><th>ELAPSED</th><th></th></tr></thead><tbody id="all-jobs"></tbody></table></div></article>
+          <footer class="page-footer"><span>Dark Tower Control Plane <span class="footer-version">v0.1.0 · Demo</span></span><span>Job scheduler is simulated</span></footer>
+        </section>
+
+        <section class="view" id="view-storage">
+          <div class="page-heading"><div><div class="eyebrow">INFRASTRUCTURE / STORAGE</div><h1>Storage</h1><p class="page-subtitle">Shared filesystem capacity and throughput.</p></div><button class="button button-secondary" id="refresh-storage">↻ Refresh status</button></div>
+          <div class="stat-grid storage-stats"><article class="stat-card"><div class="stat-top"><span>Usable capacity</span><span class="stat-icon">▱</span></div><div class="stat-value">12.4<span class="stat-unit">PB</span></div><div class="stat-foot"><span class="neutral">75% used</span><span>of 16.5 PB</span></div><div class="progress-track"><span style="width:75%"></span></div></article><article class="stat-card"><div class="stat-top"><span>Read throughput</span><span class="stat-icon">↓</span></div><div class="stat-value">184<span class="stat-unit">GB/s</span></div><div class="stat-foot"><span class="positive">● Nominal</span><span>Peak 310 GB/s</span></div></article><article class="stat-card"><div class="stat-top"><span>Write throughput</span><span class="stat-icon">↑</span></div><div class="stat-value">92<span class="stat-unit">GB/s</span></div><div class="stat-foot"><span class="positive">● Nominal</span><span>Peak 220 GB/s</span></div></article><article class="stat-card"><div class="stat-top"><span>Filesystem</span><span class="stat-icon">◇</span></div><div class="stat-value">3<span class="stat-unit">pools</span></div><div class="stat-foot"><span class="positive">● All mounted</span><span>Last check 2m ago</span></div></article></div>
+          <article class="panel storage-panel"><div class="panel-heading"><div><h2>Filesystem pools</h2><p>Capacity and health by storage tier</p></div><span class="demo-tag">SIMULATED DATA</span></div><div class="table-wrap"><table><thead><tr><th>FILESYSTEM</th><th>STORAGE TIER</th><th>USED</th><th>CAPACITY</th><th>UTILIZATION</th><th>STATUS</th></tr></thead><tbody><tr><td class="mono">/dt/scratch</td><td>NVMe parallel</td><td>8.2 PB</td><td>10.0 PB</td><td><div class="table-progress"><span style="width:82%"></span></div>82%</td><td><span class="status-chip running">Mounted</span></td></tr><tr><td class="mono">/dt/projects</td><td>All-flash parallel</td><td>3.1 PB</td><td>5.0 PB</td><td><div class="table-progress"><span style="width:62%"></span></div>62%</td><td><span class="status-chip running">Mounted</span></td></tr><tr><td class="mono">/dt/archive</td><td>Object archive</td><td>1.1 PB</td><td>1.5 PB</td><td><div class="table-progress warning"><span style="width:73%"></span></div>73%</td><td><span class="status-chip running">Mounted</span></td></tr></tbody></table></div></article>
+          <footer class="page-footer"><span>Dark Tower Control Plane <span class="footer-version">v0.1.0 · Demo</span></span><span>Filesystem data is simulated</span></footer>
+        </section>
+
+        <section class="view" id="view-terminal">
+          <div class="page-heading"><div><div class="eyebrow">TOOLS / INTERACTIVE SHELL</div><h1>Command line</h1><p class="page-subtitle">Explore the simulated cluster using familiar scheduler commands.</p></div><span class="demo-tag">SAFE DEMO SHELL</span></div>
+          <article class="terminal-panel"><div class="terminal-top"><span><i></i><i></i><i></i></span><span>dt-admin@dark-tower-01:~</span><button id="clear-terminal">Clear</button></div><div class="terminal-output" id="terminal-output"><p class="terminal-muted">Dark Tower interactive demo shell · Commands are simulated and run locally in this page.</p><p class="terminal-muted">Type <code>help</code> to see available commands.</p></div><form id="terminal-form" class="terminal-input-row"><label for="terminal-input">dt-admin@dark-tower-01:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Enter a demo shell command" /><span class="terminal-cursor"></span></form></article>
+          <footer class="page-footer"><span>Dark Tower Control Plane <span class="footer-version">v0.1.0 · Demo</span></span><span>No commands are sent to a real system</span></footer>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-heading"><div><div class="eyebrow">PLATFORM / CONFIGURATION</div><h1>System settings</h1><p class="page-subtitle">Cluster configuration for this simulated environment.</p></div><span class="demo-tag">READ-ONLY DEMO</span></div>
+          <div class="settings-grid"><article class="panel settings-panel"><h2>Cluster identity</h2><p>Environment and platform information.</p><div class="setting-row"><span>Cluster name</span><strong>dark-tower-01</strong></div><div class="setting-row"><span>Control plane</span><strong>Dark Tower · v0.1.0</strong></div><div class="setting-row"><span>Operating system concept</span><strong>Linux-based HPC</strong></div><div class="setting-row"><span>Scheduler model</span><strong>Queue and partition based</strong></div><div class="setting-row"><span>Environment</span><strong><i class="setting-dot"></i> Simulation</strong></div></article><article class="panel settings-panel"><h2>Architecture notes</h2><p>Independent project, informed by established HPC patterns.</p><div class="note-block"><span class="note-icon">◈</span><div><strong>Linux compute fabric</strong><small>Designed as a centralized control plane over Linux-based compute nodes.</small></div></div><div class="note-block"><span class="note-icon">▤</span><div><strong>Workload scheduling</strong><small>Queue, partition, and resource concepts commonly used in HPC schedulers.</small></div></div><div class="note-block"><span class="note-icon">▱</span><div><strong>Parallel shared storage</strong><small>Tiered filesystem visibility inspired by large-scale HPC storage systems.</small></div></div><div class="settings-disclaimer">This prototype does not install or control an operating system, scheduler, or storage system.</div></article></div>
+          <footer class="page-footer"><span>Dark Tower Control Plane <span class="footer-version">v0.1.0 · Demo</span></span><span>Configuration is illustrative</span></footer>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="job-dialog" class="job-dialog">
+      <form method="dialog" id="job-form">
+        <div class="dialog-heading"><div><div class="eyebrow">SCHEDULER / SUBMIT</div><h2>Submit a workload</h2></div><button class="close-button" value="cancel" aria-label="Close dialog">×</button></div>
+        <p class="dialog-copy">Add a simulated job to the cluster queue.</p>
+        <label class="form-label" for="workload-name">Workload name</label><input class="form-control" id="workload-name" name="name" required maxlength="40" placeholder="e.g. climate-model-v4" />
+        <label class="form-label" for="workload-partition">Partition</label><select class="form-control" id="workload-partition" name="partition"><option value="GPU">GPU — 16 nodes</option><option value="CPU">CPU — 32 nodes</option></select>
+        <label class="form-label" for="workload-owner">Owner</label><input class="form-control" id="workload-owner" name="owner" required maxlength="24" placeholder="Your username" value="jdavis" />
+        <div class="dialog-note"><span>ⓘ</span> Demo only. No job will run on real hardware.</div>
+        <div class="dialog-actions"><button class="button button-secondary" value="cancel">Cancel</button><button class="button button-primary" id="submit-job" value="default">Add to queue</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
